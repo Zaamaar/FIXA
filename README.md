@@ -30,13 +30,16 @@ cp .env.example .env.local   # add your ANTHROPIC_API_KEY
 npm run dev
 ```
 
-Open http://localhost:3000. **No paid services are needed.** Without `ANTHROPIC_API_KEY`, FIXA AI runs on its free built-in engine (see below), and everything else uses dummy data.
+Open http://localhost:3000. **No paid services are needed.** With no keys, FIXA AI runs on its free built-in engine; add a free Gemini key for a real LLM (see below), and everything else uses dummy data.
 
 ## Environment variables
 
 | Name | Required | What it does |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | No (optional upgrade) | Claude API key (paid, pay-as-you-go). Without it the free engine is used |
+| `GEMINI_API_KEY` | No (recommended) | Free Gemini key. Real LLM that can see photos |
+| `GROQ_API_KEY` | No | Free Groq key, backup when Gemini is rate limited |
+| `ANTHROPIC_API_KEY` | No | Paid Claude key, used after the free providers |
+| `GEMINI_MODELS`, `GROQ_MODELS` | No | Comma-separated model IDs to try in order |
 | `FIXA_MODEL` | No | Claude model ID. Default `claude-opus-5-5` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | Digits only, e.g. `2348012345678` |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Phase 2 | Auth and database |
@@ -50,14 +53,42 @@ Open http://localhost:3000. **No paid services are needed.** Without `ANTHROPIC_
 
 ## How the AI works
 
-**Free mode (default, no key):** `src/lib/fixa-engine.ts` is a rule-based diagnosis engine. It detects the issue from the chat (battery, screen, water, charging, overheating, slow/storage, signal, camera, speaker/mic), reads the device profile (brand and price tier, age, battery health, usage type, tech comfort, charging habits, past repairs), and replies in stages: personalised insight and questions, then deeper steps, then a handoff to an engineer with a Naira price range. It spots danger signs (swollen battery, burning smell), uses simple step-by-step language for elders and beginners, and writes the engineer summary too.
+FIXA AI tries these providers in order and uses the first one that answers (`src/lib/llm.ts`):
 
-**Claude mode (optional upgrade):** set `ANTHROPIC_API_KEY` and the same chat switches to Claude automatically:
+| Order | Provider | Cost | Photos | Needs |
+|---|---|---|---|---|
+| 1 | **Gemini** (Google AI Studio) | Free tier | Yes | `GEMINI_API_KEY` |
+| 2 | **Groq** | Free tier | No (asks the user to describe the photo) | `GROQ_API_KEY` (optional backup) |
+| 3 | **Claude** | Paid | Yes | `ANTHROPIC_API_KEY` (optional) |
+| 4 | **FIXA built-in engine** | Free, no limits | Notes the photo for the engineer | nothing |
+
+If a provider is missing, errors, times out or is rate limited, FIXA rests it for a minute and moves to the next one, so the chat never breaks. The chat header shows which one answered. All providers get the same personalised system prompt built from the device profile, and the engineer handoff summary uses the same chain.
+
+The built-in engine (`src/lib/fixa-engine.ts`) is a rule-based diagnosis engine. It detects the issue from the chat (battery, screen, water, charging, overheating, slow/storage, signal, camera, speaker/mic), reads the device profile (brand and price tier, age, battery health, usage type, tech comfort, charging habits, past repairs), and replies in stages: personalised insight and questions, then deeper steps, then a handoff to an engineer with a Naira price range. It spots danger signs (swollen battery, burning smell), uses simple step-by-step language for elders and beginners, and writes the engineer summary too.
+
+### Get a free AI key (5 minutes, no card)
+
+**Gemini (recommended, it can see photos):**
+1. Open https://aistudio.google.com/apikey and sign in with a Google account.
+2. Click **Create API key** (pick or create a project when asked) and copy the key.
+3. Locally, put it in `.env.local` as `GEMINI_API_KEY=your-key`. On Vercel: Project → Settings → Environment Variables → add `GEMINI_API_KEY` → redeploy.
+
+**Groq (optional backup, very fast, text only):**
+1. Open https://console.groq.com/keys, sign up, and click **Create API Key**.
+2. Add it as `GROQ_API_KEY` the same way.
+
+**Free-tier limits** (as researched on 9 Dec 2026; Google and Groq change these often, so check your own limits at https://aistudio.google.com/rate-limit and https://console.groq.com/settings/limits):
+- Gemini free tier: roughly 10 requests per minute and about 500 requests per day on the Flash-Lite models; the bigger Flash models are only about 20 per day. Limits are per Google project, and the daily count resets at midnight Pacific time. FIXA defaults to the Flash-Lite models.
+- Groq free tier: about 1,000 requests per day per model (one report says this drops to 100 per day from 14 Dec 2026).
+- One chat message is one request, and writing the engineer summary is another. At about 500 a day, that is roughly 100 to 200 customer chats a day before FIXA falls back to the next provider, and the built-in engine takes over when all are used up.
+
+**Privacy:** on Google's free tier, prompts may be used to improve Google's products (not in the EU/UK/EEA). Customers' chats and photos would be sent to Google, so mention it in your privacy policy, or leave `GEMINI_API_KEY` out and use Groq (which says it doesn't train on API data) or the built-in engine. Paid tiers don't train on your data.
+
+Model names change quickly. Override them with `GEMINI_MODELS` and `GROQ_MODELS` (comma-separated, tried in order) if one is retired.
 
 - `src/lib/fixa-ai.ts` builds the system prompt from the device profile, and picks the tone (simple steps for elders and beginners, technical detail for experts, gaming/work/creator/student-specific priorities).
 - `src/app/api/chat/route.ts` streams replies from Claude and accepts photos (resized in the browser first).
 - `src/app/api/handoff/route.ts` turns the chat into a structured JSON summary for the engineer using structured outputs.
-- Both routes enable Claude's server-side refusal fallback.
 
 ## Assumptions (please confirm)
 
@@ -79,7 +110,7 @@ All prices are Naira estimates in `src/lib/data.ts` (price guide, fees) and `src
 
 | Real now | Mocked / stubbed (phase 2) |
 |---|---|
-| FIXA AI chat + handoff summaries (free engine; Claude if a key is set) | Payments: escrow is simulated, no money moves (plan: Paystack) |
+| FIXA AI chat + handoff summaries (free LLM chain with built-in engine fallback) | Payments: escrow is simulated, no money moves (plan: Paystack) |
 | All UI flows end to end | Data is saved in the browser's localStorage (plan: Supabase, schema in `supabase/schema.sql`) |
 | Voice input / read-aloud (browser APIs) | No user accounts yet; engineer dashboard is a preview without login |
 | | Rider/engineer status updates are simulated with "Simulate next step" on `/track` |

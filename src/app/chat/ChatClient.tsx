@@ -44,6 +44,7 @@ export default function ChatClient() {
   const [shareTranscript, setShareTranscript] = useState(true);
   const [savedHandoff, setSavedHandoff] = useState<Handoff | null>(null);
   const [listening, setListening] = useState(false);
+  const [provider, setProvider] = useState<string>("");
   const recRef = useRef<SpeechRecognitionLike | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -73,6 +74,7 @@ export default function ChatClient() {
         body: JSON.stringify({ profile, messages: next }),
       });
       if (!res.body) throw new Error("No response");
+      setProvider(res.headers.get("x-fixa-provider") ?? "");
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let acc = "";
@@ -198,7 +200,10 @@ export default function ChatClient() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-600 font-bold text-white">F</span>
           <div>
             <p className="font-semibold text-slate-900">FIXA AI</p>
-            <p className="text-xs text-slate-500">{profile ? `Personalised for ${profile.nickname}` : "General diagnosis"}</p>
+            <p className="text-xs text-slate-500">
+              {profile ? `Personalised for ${profile.nickname}` : "General diagnosis"}
+              {provider && ` · ${{ gemini: "Gemini AI", groq: "Groq AI", claude: "Claude AI", engine: "FIXA built-in" }[provider] ?? provider}`}
+            </p>
           </div>
           <button className={`${btnSecondary} ml-auto`} disabled={!canHandOff || summarising} onClick={handToEngineer}>
             {summarising ? "Writing summary…" : "Hand to an engineer"}

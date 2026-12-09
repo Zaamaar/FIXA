@@ -8,7 +8,7 @@ const FAQS = [
   ["How does FIXA AI know about my phone?", "You create a device profile: model, age, battery health, how you use it and past repairs. FIXA AI uses it to tailor every answer."],
   ["Who are the engineers?", "Independent engineers who pass FIXA's checks. Look for the badge: ID Verified, Skills Tested or FIXA Certified."],
   ["How do I know my parts won't be swapped?", "The IMEI and photos of your phone are logged at pickup and again at return. You can see both in your repair tracker."],
-  ["When does the engineer get paid?", "Only after the phone is back with you and you confirm it works. Until then, FIXA holds the money in escrow."],
+  ["When does the engineer get paid?", "You pay on handover, after the phone is back with you and you confirm it works. In-app escrow payments are coming soon."],
   ["What if the problem comes back?", `Every FIXA repair has a ${WARRANTY_DAYS}-day warranty. We fix the same fault again for free, including pickup.`],
   ["What happens to my data?", "We remind you to back up and sign out before handover. You choose whether the engineer sees your full AI chat or just the summary."],
   ["Which areas do you cover?", "We're starting in Lagos: pickup across the mainland and island, plus hubs in Yaba, Ikeja, Lekki and Surulere."],

@@ -41,7 +41,7 @@ export default function EngineerDashboard() {
         <div className="grid gap-4 sm:grid-cols-4">
           {[
             ["Active jobs", active.length],
-            ["In escrow", formatNGN(pending)],
+            ["Awaiting customer payment", formatNGN(pending)],
             ["Paid out (after commission)", formatNGN(paid * (1 - COMMISSION_RATE))],
             ["Lifetime FIXA jobs", e.jobsCompleted],
           ].map(([k, v]) => (

@@ -20,7 +20,7 @@ export function statusLabel(s: BookingStatus, mode: ServiceMode) {
     "quality-check": "Quality check",
     "out-for-delivery": mode === "pickup" ? "Out for delivery" : mode === "hub-dropoff" ? "Ready for collection" : "Final checks with you",
     delivered: "Returned to you (IMEI + photos logged)",
-    confirmed: "You confirmed it works · Payment released",
+    confirmed: "You confirmed it works · Repair complete",
   };
   return map[s];
 }

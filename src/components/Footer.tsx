@@ -21,7 +21,7 @@ export default function Footer() {
           <p className="font-semibold text-slate-900">Trust</p>
           <ul className="mt-2 space-y-1">
             <li><Link href="/trust" className="hover:text-emerald-700">How we verify engineers</Link></li>
-            <li><Link href="/trust#escrow" className="hover:text-emerald-700">Escrow payments</Link></li>
+            <li><Link href="/trust#escrow" className="hover:text-emerald-700">How payment works</Link></li>
             <li><Link href="/trust#warranty" className="hover:text-emerald-700">30-day warranty</Link></li>
             <li><Link href="/trust#handover" className="hover:text-emerald-700">Handover proof</Link></li>
           </ul>

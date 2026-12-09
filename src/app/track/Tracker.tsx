@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappLink } from "@/lib/notify";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -26,6 +27,7 @@ export default function Tracker() {
   const [lookup, setLookup] = useState("");
   const id = params.get("id");
   const b = bookings.find((x) => x.id === id);
+  const sentParam = params.get("sent");
 
   function update(patch: Partial<Booking>) {
     if (!b) return;
@@ -98,6 +100,15 @@ export default function Tracker() {
         <h2 className="mt-3 text-2xl font-bold text-slate-900">{b.deviceLabel}</h2>
         <p className="text-sm text-slate-500">Booking {b.id} · {b.slot}</p>
         <p className="mt-2 text-slate-700">{b.issue}</p>
+        {sentParam === "1" && (
+          <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-200">Your booking request has been sent to the FIXA team. We&apos;ll contact you on {b.phone} to confirm.</p>
+        )}
+        {sentParam === "0" && (
+          <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-950 ring-1 ring-amber-200">
+            Your request is saved on this device. To confirm it with the FIXA team,{" "}
+            <a className="font-semibold underline" target="_blank" rel="noopener noreferrer" href={whatsappLink(`Hi FIXA, please confirm my booking ${b.id}: ${b.deviceLabel}, ${b.issue}. ${b.slot}. I'm ${b.name}, ${b.phone}.`)}>send it on WhatsApp</a>.
+          </p>
+        )}
 
         <ol className="mt-8 space-y-0">
           {STATUS_FLOW.map((s, i) => {
@@ -136,8 +147,8 @@ export default function Tracker() {
             <div className="mt-3 flex flex-wrap gap-2">
               {b.status === "delivered" ? (
                 <>
-                  <button className={btnPrimary} onClick={advance}>It works: release payment</button>
-                  <button className={btnSecondary} onClick={() => alert("A FIXA agent will call you within 1 hour. Payment stays in escrow.")}>Report a problem</button>
+                  <button className={btnPrimary} onClick={advance}>It works: confirm repair</button>
+                  <button className={btnSecondary} onClick={() => alert("A FIXA agent will call you. You do not pay until this is resolved.")}>Report a problem</button>
                 </>
               ) : (
                 <button className={btnSecondary} onClick={advance}>Preview next step →</button>
@@ -163,9 +174,9 @@ export default function Tracker() {
           </div>
         )}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm text-sm">
-          <p className="font-semibold text-slate-900">Escrow</p>
+          <p className="font-semibold text-slate-900">Payment due on handover</p>
           <p className="mt-1 text-2xl font-bold">{formatNGN(b.paymentHeldNGN)}</p>
-          <p className="mt-1 text-slate-600">{b.status === "confirmed" ? "Released to engineer. Thank you!" : "Held safely by FIXA until you confirm the fix."}</p>
+          <p className="mt-1 text-slate-600">{b.status === "confirmed" ? "Thank you! Your repair is complete." : "Estimated upper amount. The engineer confirms the final price before starting. Nothing is charged online."}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm text-sm">
           <p className="font-semibold text-slate-900">Warranty</p>

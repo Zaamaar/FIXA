@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { Avatar, Stars, TierBadge, btnPrimary, inputClass, labelClass } from "@/components/ui";
 import { ENGINEERS, HOME_VISIT_FEE_NGN, HUBS, PICKUP_FEE_NGN, WARRANTY_DAYS, formatNGN, getEngineer } from "@/lib/data";
 import { getAll, uid, useStore } from "@/lib/store";
+import { notifyTeam } from "@/lib/notify";
 import type { Booking, ServiceMode } from "@/lib/types";
 
 const SLOTS = ["9am – 12pm", "12pm – 3pm", "3pm – 6pm"];
@@ -52,7 +53,9 @@ export default function BookingForm() {
 
   const engineersForMode = ENGINEERS.filter((e) => (mode === "pickup" ? e.offersPickup : mode === "hub-dropoff" ? e.hubId === hubId : true));
 
-  function submit(e: React.FormEvent) {
+  const [sending, setSending] = useState(false);
+
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!engineer) return;
     const now = new Date().toISOString();
@@ -75,8 +78,14 @@ export default function BookingForm() {
       statusHistory: [{ status: "booked", at: now }],
       createdAt: now,
     };
+    setSending(true);
     setBookings([...getAll("bookings"), b]);
-    router.push(`/track?id=${b.id}`);
+    const sent = await notifyTeam("booking", `${b.id} ${b.deviceLabel}`, {
+      booking_id: b.id, name, phone, device: b.deviceLabel, issue: issueText, mode,
+      where: mode === "hub-dropoff" ? (HUBS.find((h) => h.id === hubId)?.name ?? hubId) : address,
+      slot: b.slot, engineer: engineer.name, estimate: `${formatNGN(estimate.min)} - ${formatNGN(estimate.max)}`,
+    });
+    router.push(`/track?id=${b.id}&sent=${sent ? 1 : 0}`);
   }
 
   return (
@@ -213,15 +222,15 @@ export default function BookingForm() {
             <div className="flex justify-between"><dt className="text-slate-500">Engineer</dt><dd className="font-medium">{engineer?.name ?? "Not chosen"}</dd></div>
             <div className="flex justify-between"><dt className="text-slate-500">Estimated repair</dt><dd className="font-medium">{formatNGN(estimate.min)} – {formatNGN(estimate.max)}</dd></div>
             <div className="flex justify-between"><dt className="text-slate-500">{mode === "pickup" ? "Pickup & delivery" : mode === "home-visit" ? "Home visit" : "Hub drop-off"}</dt><dd className="font-medium">{fee ? formatNGN(fee) : "Free"}</dd></div>
-            <div className="flex justify-between border-t border-slate-100 pt-2 text-base"><dt className="font-semibold">Held in escrow</dt><dd className="font-bold">{formatNGN(held)}</dd></div>
+            <div className="flex justify-between border-t border-slate-100 pt-2 text-base"><dt className="font-semibold">Pay on handover (max)</dt><dd className="font-bold">{formatNGN(held)}</dd></div>
           </dl>
           <p className="mt-3 text-xs text-slate-500">
-            We hold the upper estimate. The engineer confirms the final price before starting, and any difference is refunded. The engineer is paid only after you confirm the fix. {WARRANTY_DAYS}-day warranty included.
+            Nothing is charged online. The engineer confirms the final price before starting, and you pay on handover only after you confirm the fix. {WARRANTY_DAYS}-day warranty included.
           </p>
-          <button type="submit" className={`${btnPrimary} mt-5 w-full`} disabled={!engineer || !allChecked}>
-            Pay {formatNGN(held)} into escrow &amp; book
+          <button type="submit" className={`${btnPrimary} mt-5 w-full`} disabled={!engineer || !allChecked || sending}>
+            {sending ? "Sending…" : "Request booking"}
           </button>
-          <p className="mt-2 text-center text-xs text-slate-400">Secure online payment is launching soon. No money is charged yet.</p>
+          <p className="mt-2 text-center text-xs text-slate-400">No payment now. Online payment protection (escrow) is coming soon.</p>
         </div>
       </aside>
     </form>

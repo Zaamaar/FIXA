@@ -71,7 +71,7 @@ export default async function EngineerPage({ params }: PageProps<"/engineers/[id
             </Link>
             <ul className="mt-4 space-y-2 text-sm text-slate-600">
               <li>✓ {TIERS[e.tier].description}</li>
-              <li>✓ Escrow: paid only after you confirm the fix</li>
+              <li>✓ Pay only after you confirm the fix</li>
               <li>✓ {WARRANTY_DAYS}-day FIXA warranty</li>
               <li>{e.offersPickup ? "✓ Pickup & delivery available" : "• Home visit or hub drop-off only"}</li>
             </ul>

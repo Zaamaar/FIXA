@@ -14,7 +14,7 @@ const PLANS = [
 export default function PricingPage() {
   return (
     <>
-      <PageHeader title="Simple, honest pricing" subtitle={`No hidden fees. You pay into escrow, the engineer is paid only when you confirm the fix, and every repair has a ${WARRANTY_DAYS}-day warranty.`} />
+      <PageHeader title="Simple, honest pricing" subtitle={`No hidden fees. You pay on handover once you confirm the fix, and every repair has a ${WARRANTY_DAYS}-day warranty.`} />
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((p) => (

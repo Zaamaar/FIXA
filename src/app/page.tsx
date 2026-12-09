@@ -36,7 +36,7 @@ const STEPS = [
 
 const TRUST = [
   { t: "Verified engineers", d: "Three tiers: ID Verified, Skills Tested and FIXA Certified." },
-  { t: "Escrow payments", d: "You pay upfront. The engineer is paid only after you confirm it works." },
+  { t: "Pay after the fix", d: "No upfront payment. You pay on handover, once you have confirmed your phone works." },
   { t: `${WARRANTY_DAYS}-day warranty`, d: "Every repair booked on FIXA is covered. If it fails, we fix it again." },
   { t: "Handover proof", d: "Photos and IMEI are logged at pickup and at return, so no part swaps." },
 ];

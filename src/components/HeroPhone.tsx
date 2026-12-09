@@ -8,7 +8,7 @@ import { EarbudsIcon, ChargerIcon, TabletIcon, WatchIcon, PowerBankIcon } from "
 const DURATIONS = [1300, 900, 2100, 1400, 900, 2800, 1300, 1300, 1300, 2200];
 const STATIC_STEP = 5; // what reduced-motion users see: the finished diagnosis
 
-const TRACK = ["Rider picked up your phone", "Engineer is replacing the battery", "Quality check passed", "Delivered. Payment released"];
+const TRACK = ["Rider picked up your phone", "Engineer is replacing the battery", "Quality check passed", "Delivered. Fix confirmed"];
 
 function Typing() {
   return (

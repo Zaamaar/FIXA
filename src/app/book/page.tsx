@@ -7,7 +7,7 @@ export const metadata = { title: "Book a repair | FIXA" };
 export default function BookPage() {
   return (
     <>
-      <PageHeader title="Book a repair" subtitle="Pickup & delivery, hub drop-off or a home visit. Your money is held in escrow until you confirm the fix." />
+      <PageHeader title="Book a repair" subtitle="Pickup & delivery, hub drop-off or a home visit. You pay only after your phone is back and working." />
       <Suspense fallback={<div className="p-10 text-center text-slate-500">Loading…</div>}>
         <BookingForm />
       </Suspense>

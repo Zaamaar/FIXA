@@ -16,13 +16,11 @@ const LINKS = [
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-600 text-white">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="6" y="2" width="12" height="20" rx="2.5" />
-          <path d="M10 18h4" strokeLinecap="round" />
-          <path d="M9.5 9.5l2 2 3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+      <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden>
+        <rect width="64" height="64" rx="16" fill="#064e3b" />
+        <path d="M20 50V20a8 8 0 0 1 8-8h18v9H30a1 1 0 0 0-1 1v6h14v9H29v13z" fill="#34d399" />
+        <circle cx="46" cy="46" r="5" fill="#ecfdf5" />
+      </svg>
       <span className="text-xl tracking-tight">FIXA</span>
     </Link>
   );

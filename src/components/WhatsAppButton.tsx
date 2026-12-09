@@ -1,5 +1,5 @@
 export default function WhatsAppButton() {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348000000000";
+  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348166113469";
   const text = encodeURIComponent("Hi FIXA, I need help with my phone.");
   return (
     <a

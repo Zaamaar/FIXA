@@ -6,7 +6,7 @@ import ContactForm from "./ContactForm";
 export const metadata = { title: "Contact FIXA" };
 
 export default function ContactPage() {
-  const wa = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348000000000";
+  const wa = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348166113469";
   return (
     <>
       <PageHeader title="Contact us" subtitle="Questions, complaints, partnerships, or want to join as an engineer? We reply within a few hours." />
@@ -18,7 +18,7 @@ export default function ContactPage() {
           </a>
           <div className="rounded-2xl border border-slate-200 p-5">
             <p className="font-semibold text-slate-900">Email</p>
-            <p className="mt-1 text-slate-600">hello@fixa.example</p>
+            <p className="mt-1 text-slate-600"><a href="mailto:contact@fixa.com" className="hover:underline">contact@fixa.com</a> · <a href="tel:+2348166113469" className="hover:underline">+234 816 611 3469</a></p>
           </div>
           <div className="rounded-2xl border border-slate-200 p-5">
             <p className="font-semibold text-slate-900">Hubs</p>

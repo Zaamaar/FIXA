@@ -13,6 +13,6 @@ export async function notifyTeam(kind: "contact" | "booking", subject: string, f
 }
 
 export function whatsappLink(text: string) {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348000000000";
+  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348166113469";
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }

@@ -88,7 +88,7 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Yoruba", "Pidgin"],
     bio: "Micro-soldering specialist. If another shop said your phone is dead, bring it to me.",
     responseTime: "~10 min",
-    startingPriceNGN: 15000,
+    startingPriceNGN: 20000,
     offersPickup: true,
   },
   {
@@ -107,7 +107,7 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Igbo"],
     bio: "Express screen and battery jobs, usually same day. Genuine and high-grade options explained clearly.",
     responseTime: "~15 min",
-    startingPriceNGN: 12000,
+    startingPriceNGN: 15000,
     offersPickup: true,
   },
   {
@@ -126,7 +126,7 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Hausa", "Pidgin"],
     bio: "Android software and hardware. I fix the phones most of Lagos actually uses.",
     responseTime: "~20 min",
-    startingPriceNGN: 6000,
+    startingPriceNGN: 8000,
     offersPickup: true,
   },
   {
@@ -145,7 +145,7 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Yoruba"],
     bio: "Patient, clear and kind. I explain every step and make sure you can use your phone before I leave.",
     responseTime: "~25 min",
-    startingPriceNGN: 7000,
+    startingPriceNGN: 8000,
     offersPickup: true,
   },
   {
@@ -164,7 +164,7 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Igbo", "Pidgin"],
     bio: "Gamer myself. Throttling, overheating and touch latency issues are my thing.",
     responseTime: "~10 min",
-    startingPriceNGN: 10000,
+    startingPriceNGN: 12000,
     offersPickup: true,
   },
   {
@@ -182,7 +182,7 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Hausa"],
     bio: "Fast, honest small repairs. Home visits around Yaba and Akoka.",
     responseTime: "~30 min",
-    startingPriceNGN: 4000,
+    startingPriceNGN: 5000,
     offersPickup: false,
   },
   {
@@ -201,7 +201,7 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Yoruba"],
     bio: "iPhone-only workshop. Laser back-glass removal and camera module swaps.",
     responseTime: "~15 min",
-    startingPriceNGN: 14000,
+    startingPriceNGN: 18000,
     offersPickup: true,
   },
   {
@@ -219,25 +219,32 @@ export const ENGINEERS: Engineer[] = [
     languages: ["English", "Pidgin"],
     bio: "Slow phone? Pop-up ads? Storage full? I sort it without losing your photos.",
     responseTime: "~20 min",
-    startingPriceNGN: 3500,
+    startingPriceNGN: 4000,
     offersPickup: false,
   },
 ];
 
+// Price ranges in Naira, parts + labour, Lagos, Dec 2026. See README "Pricing basis".
+// Estimated from 2025 Lagos shop quotes uplifted for 2026 parts inflation, plus a
+// verified-engineer + warranty premium. Update with real quotes once engineers are onboarded.
 export const PRICE_GUIDE: {
   repair: string;
   genuine: [number, number];
   compatible: [number, number];
 }[] = [
-  { repair: "iPhone screen (OLED)", genuine: [180000, 420000], compatible: [65000, 140000] },
-  { repair: "iPhone battery", genuine: [55000, 110000], compatible: [25000, 45000] },
-  { repair: "Samsung AMOLED screen", genuine: [120000, 380000], compatible: [55000, 120000] },
-  { repair: "Tecno / Infinix screen", genuine: [28000, 65000], compatible: [15000, 32000] },
-  { repair: "Charging port", genuine: [12000, 40000], compatible: [6000, 18000] },
-  { repair: "Water damage clean + diagnosis", genuine: [15000, 35000], compatible: [15000, 35000] },
+  { repair: "iPhone 11–13 screen", genuine: [95000, 170000], compatible: [60000, 95000] },
+  { repair: "iPhone 14 Pro / Pro Max / 15 screen", genuine: [300000, 480000], compatible: [110000, 190000] },
+  { repair: "iPhone battery", genuine: [60000, 100000], compatible: [35000, 60000] },
+  { repair: "Samsung A-series screen", genuine: [45000, 80000], compatible: [28000, 45000] },
+  { repair: "Samsung S / Z AMOLED screen", genuine: [150000, 380000], compatible: [70000, 140000] },
+  { repair: "Tecno / Infinix / itel screen", genuine: [20000, 45000], compatible: [13000, 24000] },
+  { repair: "Tecno / Infinix / itel battery", genuine: [10000, 20000], compatible: [7000, 13000] },
+  { repair: "Charging port", genuine: [15000, 50000], compatible: [8000, 22000] },
+  { repair: "Water damage clean + diagnosis", genuine: [18000, 50000], compatible: [18000, 50000] },
 ];
 
-export const PICKUP_FEE_NGN = 2500;
+export const PICKUP_FEE_NGN = 4500; // round trip: rider collects and returns (≈2 dispatch legs at ₦2,000–2,700)
+export const HOME_VISIT_FEE_NGN = 5000;
 export const COMMISSION_RATE = 0.12; // assumption: 12% platform commission
 export const WARRANTY_DAYS = 30;
 

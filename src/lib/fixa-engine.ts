@@ -127,7 +127,7 @@ const ISSUES: Issue[] = [
     },
     repair: (c) => (c.battery !== null && c.battery >= 85 ? "Software check, then battery test and replacement if it fails" : "Battery replacement"),
     parts: () => ["Battery"],
-    cost: { budget: [12000, 25000], mid: [25000, 45000], premium: [45000, 110000] },
+    cost: { budget: [10000, 20000], mid: [22000, 45000], premium: [40000, 100000] },
     turnaround: "Same day (1–3 hours)",
   },
   {
@@ -150,7 +150,7 @@ const ISSUES: Issue[] = [
       ),
     repair: () => "Screen replacement (genuine or high-grade compatible)",
     parts: (c) => [isApple(c) || c.tier === "premium" ? "OLED display assembly" : "Display assembly"],
-    cost: { budget: [15000, 65000], mid: [55000, 140000], premium: [80000, 420000] },
+    cost: { budget: [18000, 45000], mid: [35000, 85000], premium: [75000, 380000] },
     turnaround: "Same day (2–4 hours)",
   },
   {
@@ -177,7 +177,7 @@ const ISSUES: Issue[] = [
       ),
     repair: () => "Open, ultrasonic clean, corrosion check; replace damaged parts if needed",
     parts: () => ["Possibly charging port, speaker or display depending on inspection"],
-    cost: { budget: [10000, 30000], mid: [15000, 45000], premium: [25000, 80000] },
+    cost: { budget: [12000, 30000], mid: [18000, 50000], premium: [30000, 95000] },
     turnaround: "1–3 days",
   },
   {
@@ -204,7 +204,7 @@ const ISSUES: Issue[] = [
       ),
     repair: () => "Charging port clean or replacement",
     parts: () => ["Charging port flex"],
-    cost: { budget: [6000, 15000], mid: [10000, 25000], premium: [18000, 45000] },
+    cost: { budget: [8000, 18000], mid: [12000, 30000], premium: [20000, 55000] },
     turnaround: "Same day (1–2 hours)",
   },
   {
@@ -234,7 +234,7 @@ const ISSUES: Issue[] = [
       ),
     repair: (c) => (c.battery !== null && c.battery < 85 ? "Battery replacement and thermal service" : "Thermal paste service and battery test"),
     parts: (c) => (c.battery !== null && c.battery < 85 ? ["Battery", "Thermal paste/pads"] : ["Thermal paste/pads"]),
-    cost: { budget: [8000, 25000], mid: [15000, 45000], premium: [25000, 110000] },
+    cost: { budget: [8000, 25000], mid: [18000, 50000], premium: [30000, 100000] },
     turnaround: "Same day",
     danger: /smoke|melt|burning smell|too hot to (hold|touch)/i,
     dangerReply: (c) =>
@@ -268,7 +268,7 @@ const ISSUES: Issue[] = [
       ),
     repair: () => "Software clean-up, malware removal and backup",
     parts: () => [],
-    cost: { budget: [3500, 10000], mid: [5000, 15000], premium: [8000, 20000] },
+    cost: { budget: [4000, 10000], mid: [6000, 15000], premium: [8000, 20000] },
     turnaround: "Same day (1–2 hours)",
   },
   {
@@ -295,7 +295,7 @@ const ISSUES: Issue[] = [
       ),
     repair: () => "SIM reader / antenna / baseband diagnosis and repair",
     parts: () => ["Possibly SIM reader or antenna flex"],
-    cost: { budget: [5000, 20000], mid: [10000, 40000], premium: [20000, 90000] },
+    cost: { budget: [7000, 22000], mid: [12000, 45000], premium: [25000, 100000] },
     turnaround: "Same day to 2 days",
   },
   {
@@ -322,7 +322,7 @@ const ISSUES: Issue[] = [
       ),
     repair: () => "Camera lens glass or camera module replacement",
     parts: () => ["Camera module or lens glass"],
-    cost: { budget: [6000, 25000], mid: [15000, 60000], premium: [25000, 180000] },
+    cost: { budget: [8000, 28000], mid: [18000, 65000], premium: [30000, 200000] },
     turnaround: "Same day",
   },
   {
@@ -349,7 +349,7 @@ const ISSUES: Issue[] = [
       ),
     repair: () => "Speaker / microphone clean or replacement",
     parts: () => ["Speaker or microphone"],
-    cost: { budget: [5000, 15000], mid: [8000, 25000], premium: [15000, 50000] },
+    cost: { budget: [5000, 14000], mid: [8000, 25000], premium: [15000, 50000] },
     turnaround: "Same day (about 1 hour)",
   },
 ];

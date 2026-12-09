@@ -82,7 +82,7 @@ export default function Home() {
               </p>
               <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
                 <p className="font-semibold">Diagnosis summary for engineer</p>
-                <p className="mt-1">Likely: battery wear + heat · Est. ₦55,000 to ₦110,000 · Same day</p>
+                <p className="mt-1">Likely: battery wear + heat · Est. ₦60,000 to ₦100,000 · Same day</p>
               </div>
             </div>
           </div>

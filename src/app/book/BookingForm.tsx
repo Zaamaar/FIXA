@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Avatar, Stars, TierBadge, btnPrimary, inputClass, labelClass } from "@/components/ui";
-import { ENGINEERS, HUBS, PICKUP_FEE_NGN, WARRANTY_DAYS, formatNGN, getEngineer } from "@/lib/data";
+import { ENGINEERS, HOME_VISIT_FEE_NGN, HUBS, PICKUP_FEE_NGN, WARRANTY_DAYS, formatNGN, getEngineer } from "@/lib/data";
 import { getAll, uid, useStore } from "@/lib/store";
 import type { Booking, ServiceMode } from "@/lib/types";
 
@@ -46,7 +46,7 @@ export default function BookingForm() {
     const base = engineer?.startingPriceNGN ?? 10000;
     return { min: base, max: base * 3 };
   }, [handoff, engineer]);
-  const fee = mode === "pickup" ? PICKUP_FEE_NGN : mode === "home-visit" ? 3500 : 0;
+  const fee = mode === "pickup" ? PICKUP_FEE_NGN : mode === "home-visit" ? HOME_VISIT_FEE_NGN : 0;
   const held = estimate.max + fee;
   const allChecked = checks.backup && checks.signout && checks.sim;
 
@@ -124,7 +124,7 @@ export default function BookingForm() {
             {([
               ["pickup", "Pickup & delivery", `Rider collects and returns · ${formatNGN(PICKUP_FEE_NGN)}`],
               ["hub-dropoff", "Drop off at a hub", "Walk in to a FIXA hub · Free"],
-              ["home-visit", "Home visit", "Engineer fixes it at your place · ₦3,500"],
+              ["home-visit", "Home visit", `Engineer fixes it at your place · ${formatNGN(HOME_VISIT_FEE_NGN)}`],
             ] as [ServiceMode, string, string][]).map(([m, t, d]) => (
               <label key={m} className={`cursor-pointer rounded-xl border p-4 ${mode === m ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/30" : "border-slate-200 hover:border-slate-300"}`}>
                 <input type="radio" name="mode" value={m} className="sr-only" checked={mode === m} onChange={() => setMode(m)} />

@@ -63,8 +63,17 @@ Open http://localhost:3000. **No paid services are needed.** Without `ANTHROPIC_
 
 - **Launch market:** Lagos, Nigeria first. Prices are in Naira and are rough estimates.
 - **Engineers:** the engineers, reviews and hubs are mock data in `src/lib/data.ts`. Hub addresses are placeholder areas, not real FIXA locations.
-- **Business model:** a 12% commission per repair, taken from the engineer's payout (`COMMISSION_RATE`), plus a ₦2,500 pickup fee.
+- **Business model:** a 12% commission per repair, taken from the engineer's payout (`COMMISSION_RATE`), plus a ₦4,500 round-trip pickup & delivery fee and a ₦5,000 home-visit fee.
 - **Warranty:** 30 days on every FIXA-booked repair.
+
+## Pricing basis (Dec 2026)
+
+All prices are Naira estimates in `src/lib/data.ts` (price guide, fees) and `src/lib/fixa-engine.ts` (AI estimates by price tier), and trade-in values in `src/app/trade-in/page.tsx`.
+
+- **FX:** about ₦1,385/$ official and about ₦1,470/$ parallel (WithinNigeria, 7 Dec 2026).
+- **Repair anchors:** the latest Lagos shop quotes found are from 2025 (Tecno Camon 20 screen ₦12k aftermarket / ₦17.5k–19.9k OEM, Infinix Note 12 ₦14.5k / ₦21k–22.8k, Galaxy A54 ₦25k / ₦38k–42.5k, iPhone 13 ₦48k / ₦65k high-grade / ₦80k+ Apple). We uplifted them about 15–25% for 2026 parts inflation (Omdia expects Nigerian phone prices up to 30% higher in 2026) and added a verified-engineer and warranty premium. Battery, port, water-damage, camera and flagship-screen ranges have no published source and are estimates; confirm with real engineer quotes.
+- **Delivery:** Lagos bike delivery runs about ₦1,500–4,000 per trip (Kolonell 2026; Fez standard ₦2,700). A round trip is two legs, so the ₦4,500 pickup & delivery fee only roughly covers cost.
+- **Commission:** 12% is in the normal marketplace range. After about 1.5% payment fees, a ₦20,000 job nets FIXA about ₦2,000, which is thin. Consider a ₦1,000 minimum commission.
 
 ## What's mocked vs real
 

@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/ui";
-import { PICKUP_FEE_NGN, PRICE_GUIDE, WARRANTY_DAYS, formatNGN } from "@/lib/data";
+import { HOME_VISIT_FEE_NGN, PICKUP_FEE_NGN, PRICE_GUIDE, WARRANTY_DAYS, formatNGN } from "@/lib/data";
 
 export const metadata = { title: "Pricing | FIXA" };
 
 const PLANS = [
   { t: "FIXA AI diagnosis", p: "Free", d: ["Personalised to your phone", "Photo & voice support", "Diagnosis summary + price range"] },
-  { t: "Pickup & delivery", p: formatNGN(PICKUP_FEE_NGN), d: ["Rider collects and returns", "IMEI & photo handover proof", "Live repair tracking"] },
+  { t: "Pickup & delivery", p: formatNGN(PICKUP_FEE_NGN), d: ["Rider collects and returns (round trip)", "IMEI & photo handover proof", "Live repair tracking"] },
   { t: "Hub drop-off", p: "Free", d: ["Walk in to any FIXA hub", "Free in-person diagnosis", "Collect when it's ready"] },
-  { t: "Home visit", p: formatNGN(3500), d: ["Engineer comes to you", "Best for small repairs", "Great for elders"] },
+  { t: "Home visit", p: formatNGN(HOME_VISIT_FEE_NGN), d: ["Engineer comes to you", "Best for small repairs", "Great for elders"] },
 ];
 
 export default function PricingPage() {

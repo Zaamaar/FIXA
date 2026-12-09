@@ -128,8 +128,8 @@ export default function Tracker() {
 
         {b.status !== "confirmed" && (
           <div className="mt-8 rounded-2xl border border-dashed border-slate-300 p-5">
-            <p className="text-sm font-semibold text-slate-700">Demo controls</p>
-            <p className="mt-1 text-xs text-slate-500">In production these steps are updated by the rider and engineer apps.</p>
+            <p className="text-sm font-semibold text-slate-700">Repair progress preview</p>
+            <p className="mt-1 text-xs text-slate-500">Live updates from your rider and engineer are coming soon. Move through the steps to see how tracking will work.</p>
             {b.status === "booked" && (
               <input className={`${inputClass} mt-3`} placeholder="IMEI logged at pickup (dial *#06#)" value={imei} onChange={(ev) => setImei(ev.target.value.replace(/\D/g, "").slice(0, 15))} />
             )}
@@ -140,7 +140,7 @@ export default function Tracker() {
                   <button className={btnSecondary} onClick={() => alert("A FIXA agent will call you within 1 hour. Payment stays in escrow.")}>Report a problem</button>
                 </>
               ) : (
-                <button className={btnSecondary} onClick={advance}>Simulate next step →</button>
+                <button className={btnSecondary} onClick={advance}>Preview next step →</button>
               )}
             </div>
           </div>

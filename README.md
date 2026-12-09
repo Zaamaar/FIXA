@@ -9,7 +9,7 @@ Built with Next.js (App Router), React, Tailwind CSS and the Claude API. Deploys
 | Area | Route | Notes |
 |---|---|---|
 | Landing page | `/` | Personas, how it works, top engineers, trust, hubs |
-| About, Pricing, FAQ, Contact | `/about`, `/pricing`, `/faq`, `/contact` | Company story, fees and repair price guide, common questions, contact form (demo) |
+| About, Pricing, FAQ, Contact | `/about`, `/pricing`, `/faq`, `/contact` | Company story, fees and repair price guide, common questions, contact form |
 | Device profiles | `/devices` | Model, age, battery health, usage type, tech comfort, charging habits, repair history |
 | FIXA AI chat | `/chat` | Streams from Claude, personalised by the device profile; photo upload; voice input and read-aloud; simple mode for elders and beginners |
 | Engineer handoff | `/chat` → "Hand to an engineer" | Structured diagnosis summary (likely issue, parts, ₦ range, turnaround); customer chooses full chat or summary only |

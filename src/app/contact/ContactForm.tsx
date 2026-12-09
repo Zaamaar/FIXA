@@ -10,8 +10,8 @@ export default function ContactForm() {
   if (sent) {
     return (
       <div className="rounded-2xl bg-emerald-50 p-8 text-center ring-1 ring-emerald-200">
-        <p className="text-lg font-semibold text-emerald-900">Thanks! We&apos;ve got your message.</p>
-        <p className="mt-1 text-slate-600">Demo: messages aren&apos;t sent anywhere yet.</p>
+        <p className="text-lg font-semibold text-emerald-900">Thanks for reaching out.</p>
+        <p className="mt-1 text-slate-600">Our message inbox is opening soon. For anything urgent, please use the WhatsApp button.</p>
       </div>
     );
   }

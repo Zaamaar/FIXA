@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-        © FIXA. Prices shown are estimates in Naira. MVP preview.
+        © FIXA. Prices shown are estimates in Naira.
       </p>
     </footer>
   );

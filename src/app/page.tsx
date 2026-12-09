@@ -1,5 +1,9 @@
 import Link from "next/link";
+import DeviceShowcase from "@/components/DeviceShowcase";
 import EngineerCard from "@/components/EngineerCard";
+import { ChargerIcon, EarbudsIcon, PhoneIcon, TabletIcon, WatchIcon } from "@/components/Gadgets";
+import HeroPhone from "@/components/HeroPhone";
+import Reveal from "@/components/Reveal";
 import { ENGINEERS, HUBS, WARRANTY_DAYS } from "@/lib/data";
 
 const PERSONAS = [
@@ -41,7 +45,7 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-sky-50">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-2 md:py-20">
           <div>
             <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
               Now in Lagos · Pickup &amp; delivery
@@ -63,67 +67,49 @@ export default function Home() {
             </div>
             <p className="mt-4 text-sm text-slate-500">Free AI diagnosis · {ENGINEERS.length}+ verified engineers · {HUBS.length} walk-in hubs</p>
           </div>
-          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl">
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-emerald-600 text-sm font-bold text-white">F</span>
-              <div>
-                <p className="text-sm font-semibold">FIXA AI</p>
-                <p className="text-xs text-slate-500">iPhone 14 Pro Max · Gamer · 2 yrs old</p>
-              </div>
-            </div>
-            <div className="space-y-3 py-4 text-sm">
-              <p className="ml-auto max-w-[80%] rounded-2xl rounded-br-sm bg-emerald-600 px-4 py-2 text-white">
-                My phone gets really hot when I play and the battery drops fast
-              </p>
-              <p className="max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-2 text-slate-800">
-                Your profile shows 81% battery health and you often charge while gaming. That combo causes heat and
-                throttling. Let&apos;s try 3 quick fixes first. If it still overheats, I&apos;ll hand you to Emeka, who
-                specialises in gaming phones.
-              </p>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
-                <p className="font-semibold">Diagnosis summary for engineer</p>
-                <p className="mt-1">Likely: battery wear + heat · Est. ₦60,000 to ₦100,000 · Same day</p>
-              </div>
-            </div>
-          </div>
+          <HeroPhone />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">Same iPhone. Three different problems.</h2>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          FIXA AI has learned from phone issues reported by all kinds of users around the world, so it adapts the
-          diagnosis and the conversation to the person holding the phone.
-        </p>
+        <Reveal>
+          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">Same iPhone. Three different problems.</h2>
+          <p className="mt-2 max-w-2xl text-slate-600">
+            FIXA AI has learned from phone issues reported by all kinds of users around the world, so it adapts the
+            diagnosis and the conversation to the person holding the phone.
+          </p>
+        </Reveal>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {PERSONAS.map((p) => (
-            <div key={p.who} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          {PERSONAS.map((p, i) => (
+            <Reveal key={p.who} delay={i * 100} className="h-full"><div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
               <p className="text-sm font-semibold text-emerald-700">{p.use}</p>
               <p className="mt-1 text-lg font-bold text-slate-900">{p.who}</p>
               <p className="mt-3 italic text-slate-700">{p.line}</p>
               <p className="mt-3 text-sm text-slate-600">{p.fixa}</p>
-            </div>
+            </div></Reveal>
           ))}
         </div>
       </section>
 
+      <DeviceShowcase />
+
       <section className="bg-slate-50 py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">How FIXA works</h2>
+          <Reveal><h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">How FIXA works</h2></Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s) => (
-              <div key={s.n} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+            {STEPS.map((s, i) => (
+              <Reveal key={s.n} delay={i * 90} className="h-full"><div className="h-full rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-600 font-bold text-white">{s.n}</span>
                 <p className="mt-4 font-semibold text-slate-900">{s.t}</p>
                 <p className="mt-1 text-sm text-slate-600">{s.d}</p>
-              </div>
+              </div></Reveal>
             ))}
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">Top-rated engineers</h2>
             <p className="mt-2 text-slate-600">Every engineer is checked. The best are FIXA Certified.</p>
@@ -131,26 +117,28 @@ export default function Home() {
           <Link href="/engineers" className="font-semibold text-emerald-700 hover:underline">
             See all engineers →
           </Link>
-        </div>
+        </Reveal>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {ENGINEERS.filter((e) => e.tier === "fixa-certified").map((e) => (
-            <EngineerCard key={e.id} e={e} />
+          {ENGINEERS.filter((e) => e.tier === "fixa-certified").map((e, i) => (
+            <Reveal key={e.id} delay={i * 90}><EngineerCard e={e} /></Reveal>
           ))}
         </div>
       </section>
 
       <section className="bg-emerald-900 py-16 text-white">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-bold sm:text-3xl">Built on trust</h2>
-          <p className="mt-2 max-w-2xl text-emerald-100">
-            Handing over your phone is a big deal. FIXA protects you at every step.
-          </p>
+          <Reveal>
+            <h2 className="text-2xl font-bold sm:text-3xl">Built on trust</h2>
+            <p className="mt-2 max-w-2xl text-emerald-100">
+              Handing over your phone is a big deal. FIXA protects you at every step.
+            </p>
+          </Reveal>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST.map((t) => (
-              <div key={t.t} className="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15">
+            {TRUST.map((t, i) => (
+              <Reveal key={t.t} delay={i * 90} className="h-full"><div className="h-full rounded-2xl bg-white/10 p-6 ring-1 ring-white/15">
                 <p className="font-semibold">{t.t}</p>
                 <p className="mt-1 text-sm text-emerald-100">{t.d}</p>
-              </div>
+              </div></Reveal>
             ))}
           </div>
           <Link href="/trust" className="mt-8 inline-block font-semibold text-emerald-200 hover:underline">
@@ -177,6 +165,25 @@ export default function Home() {
               <p className="mt-2 text-xs text-slate-500">{h.hours}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-600 to-teal-700 py-16 text-white">
+        <div className="mx-auto max-w-6xl px-4">
+          <Reveal className="relative z-10 max-w-xl">
+            <h2 className="text-3xl font-bold sm:text-4xl">Broken gadget? Don&apos;t stress it.</h2>
+            <p className="mt-3 text-emerald-50">Tell FIXA AI what&apos;s wrong. It&apos;s free, takes two minutes, and a verified engineer is one tap away.</p>
+            <Link href="/chat" className="mt-6 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-emerald-800 shadow-sm hover:bg-emerald-50">
+              Start a free diagnosis
+            </Link>
+          </Reveal>
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 md:block" aria-hidden>
+          <PhoneIcon cracked className="absolute right-[38%] top-8 h-36 w-36 motion-safe:animate-float" />
+          <TabletIcon className="absolute right-6 top-4 h-32 w-32 motion-safe:animate-float-slow" />
+          <EarbudsIcon className="absolute bottom-4 right-[48%] h-24 w-24 motion-safe:animate-float-slow" />
+          <WatchIcon className="absolute bottom-6 right-[22%] h-24 w-24 motion-safe:animate-float" />
+          <ChargerIcon className="absolute bottom-2 right-2 h-24 w-24 motion-safe:animate-float" />
         </div>
       </section>
     </>

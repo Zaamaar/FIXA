@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import DeviceForm from "@/components/DeviceForm";
+import { PhoneIcon } from "@/components/Gadgets";
 import { PageHeader, btnPrimary, btnSecondary } from "@/components/ui";
 import { USAGE_LABELS } from "@/lib/data";
 import { useStore } from "@/lib/store";
@@ -38,6 +39,7 @@ export default function DevicesPage() {
             </div>
             {profiles.length === 0 && (
               <div className="rounded-2xl border-2 border-dashed border-slate-200 p-10 text-center">
+                <PhoneIcon className="mx-auto mb-2 h-24 w-24 motion-safe:animate-float" />
                 <p className="font-semibold text-slate-800">No devices yet</p>
                 <p className="mt-1 text-sm text-slate-500">Add your phone so FIXA can give you advice that fits you.</p>
                 <button className={`${btnPrimary} mt-4`} onClick={() => setEditing("new")}>Add your first device</button>

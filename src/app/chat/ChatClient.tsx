@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { GADGETS, type GadgetKind } from "@/components/Gadgets";
 import { btnPrimary, btnSecondary, inputClass } from "@/components/ui";
 import { USAGE_LABELS, formatNGN } from "@/lib/data";
 import { fileToResizedBase64 } from "@/lib/image";
@@ -28,6 +29,8 @@ const STARTERS = [
 
 export default function ChatClient() {
   const params = useSearchParams();
+  const gadgetParam = params.get("gadget");
+  const gadget = gadgetParam && gadgetParam in GADGETS ? GADGETS[gadgetParam as GadgetKind] : null;
   const [profiles] = useStore("profiles");
   const [, setHandoffs] = useStore("handoffs");
   const [chosenDevice, setDeviceId] = useState<string | null>(params.get("device"));
@@ -50,6 +53,7 @@ export default function ChatClient() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (messages.length === 0 && !summary) return; // don't scroll the page on first load
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, summary]);
 
@@ -213,10 +217,11 @@ export default function ChatClient() {
         <div className={`flex-1 space-y-4 overflow-y-auto px-5 py-5 ${simpleMode ? "text-lg" : "text-sm"}`}>
           {messages.length === 0 && (
             <div className="py-8 text-center">
-              <p className="text-lg font-semibold text-slate-900">What&apos;s going on with your phone?</p>
+              {gadget && <gadget.Icon className="mx-auto mb-2 h-24 w-24 motion-safe:animate-float" />}
+              <p className="text-lg font-semibold text-slate-900">{gadget ? `What's wrong with your ${gadget.label.toLowerCase()}?` : "What's going on with your phone?"}</p>
               <p className="mt-1 text-slate-500">Describe it in your own words or upload a photo.</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
-                {STARTERS.map((s) => (
+                {(gadget ? gadget.starters : STARTERS).map((s) => (
                   <button key={s} onClick={() => send(s)} className="rounded-full border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:border-emerald-400 hover:bg-emerald-50">
                     {s}
                   </button>

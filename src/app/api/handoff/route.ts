@@ -1,27 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { HANDOFF_SCHEMA, MODEL, hasApiKey, profileBlock } from "@/lib/fixa-ai";
+import { engineSummary as demoSummary } from "@/lib/fixa-engine";
 import type { ChatMessage, DeviceProfile, DiagnosisSummary } from "@/lib/types";
-
-function demoSummary(profile: DeviceProfile | null, messages: ChatMessage[]): DiagnosisSummary {
-  const userText = messages.filter((m) => m.role === "user").map((m) => m.content).join(" ");
-  const battery = /batter|drain|charg/i.test(userText);
-  return {
-    likelyIssue: battery
-      ? "Worn battery causing fast drain and unexpected shutdowns"
-      : "Issue needs hands-on inspection (demo summary)",
-    severity: "medium",
-    confidence: "low",
-    stepsAlreadyTried: ["Restarted the phone", "Checked battery usage in Settings"],
-    recommendedRepair: battery ? "Battery replacement and charging port clean" : "In-person diagnosis",
-    partsLikelyNeeded: battery ? ["Battery"] : [],
-    estimatedCostNGN: battery ? { min: 25000, max: 60000 } : { min: 5000, max: 15000 },
-    estimatedTurnaround: "Same day to 2 days",
-    dataSafetyNotes: "Customer advised to back up and sign out of cloud accounts before handover.",
-    engineerNotes: profile
-      ? `${profile.brand} ${profile.model}; ${profile.usageType} user, ${profile.techComfort} comfort. Demo mode summary: add ANTHROPIC_API_KEY for a real AI summary.`
-      : "Demo mode summary: add ANTHROPIC_API_KEY for a real AI summary.",
-  };
-}
 
 export async function POST(req: Request) {
   const body = (await req.json()) as { profile: DeviceProfile | null; messages: ChatMessage[] };

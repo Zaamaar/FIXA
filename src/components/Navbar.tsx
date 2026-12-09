@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/chat", label: "Ask FIXA AI" },
   { href: "/engineers", label: "Engineers" },
   { href: "/locations", label: "Hubs" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/track", label: "Track repair" },
   { href: "/devices", label: "My devices" },
 ];
@@ -68,7 +69,7 @@ export default function Navbar() {
       </nav>
       {open && (
         <div className="border-t border-slate-200 px-4 pb-4 md:hidden">
-          {[...LINKS, { href: "/book", label: "Book a repair" }, { href: "/engineer-dashboard", label: "For engineers" }].map((l) => (
+          {[...LINKS, { href: "/book", label: "Book a repair" }, { href: "/about", label: "About" }, { href: "/faq", label: "FAQ" }, { href: "/contact", label: "Contact" }, { href: "/engineer-dashboard", label: "For engineers" }].map((l) => (
             <Link
               key={l.href}
               href={l.href}

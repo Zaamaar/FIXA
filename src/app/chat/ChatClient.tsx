@@ -122,7 +122,7 @@ export default function ChatClient() {
   function readAloud(text: string) {
     if (typeof window === "undefined" || !window.speechSynthesis) return;
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/\(Demo mode.*\)/, ""));
+    const u = new SpeechSynthesisUtterance(text);
     u.rate = simpleMode ? 0.9 : 1;
     window.speechSynthesis.speak(u);
   }

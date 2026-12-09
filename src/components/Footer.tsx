@@ -31,6 +31,14 @@ export default function Footer() {
           <ul className="mt-2 space-y-1">
             <li><Link href="/engineer-dashboard" className="hover:text-emerald-700">Engineer dashboard</Link></li>
             <li><Link href="/locations" className="hover:text-emerald-700">FIXA hubs</Link></li>
+            <li><Link href="/contact?topic=engineer" className="hover:text-emerald-700">Join as an engineer</Link></li>
+          </ul>
+          <p className="mt-4 font-semibold text-slate-900">Company</p>
+          <ul className="mt-2 space-y-1">
+            <li><Link href="/about" className="hover:text-emerald-700">About</Link></li>
+            <li><Link href="/pricing" className="hover:text-emerald-700">Pricing</Link></li>
+            <li><Link href="/faq" className="hover:text-emerald-700">FAQ</Link></li>
+            <li><Link href="/contact" className="hover:text-emerald-700">Contact</Link></li>
           </ul>
         </div>
       </div>

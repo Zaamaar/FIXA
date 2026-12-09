@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { BetaMessageParam } from "@anthropic-ai/sdk/resources/beta/messages/messages";
-import { MODEL, demoReply, hasApiKey, systemPrompt } from "@/lib/fixa-ai";
+import { MODEL, hasApiKey, systemPrompt } from "@/lib/fixa-ai";
+import { engineReply } from "@/lib/fixa-engine";
 import type { ChatMessage, DeviceProfile } from "@/lib/types";
 
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"] as const;
@@ -35,8 +36,8 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
 
   if (!hasApiKey()) {
-    const last = [...messages].reverse().find((m) => m.role === "user");
-    const text = demoReply(profile, last?.content ?? "");
+    // Free mode: rule-based FIXA engine, personalised by the device profile.
+    const text = engineReply(profile, messages);
     const stream = new ReadableStream({
       async start(controller) {
         for (const word of text.split(/(\s+)/)) {

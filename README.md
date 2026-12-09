@@ -9,6 +9,7 @@ Built with Next.js (App Router), React, Tailwind CSS and the Claude API. Deploys
 | Area | Route | Notes |
 |---|---|---|
 | Landing page | `/` | Personas, how it works, top engineers, trust, hubs |
+| About, Pricing, FAQ, Contact | `/about`, `/pricing`, `/faq`, `/contact` | Company story, fees and repair price guide, common questions, contact form (demo) |
 | Device profiles | `/devices` | Model, age, battery health, usage type, tech comfort, charging habits, repair history |
 | FIXA AI chat | `/chat` | Streams from Claude, personalised by the device profile; photo upload; voice input and read-aloud; simple mode for elders and beginners |
 | Engineer handoff | `/chat` → "Hand to an engineer" | Structured diagnosis summary (likely issue, parts, ₦ range, turnaround); customer chooses full chat or summary only |
@@ -29,13 +30,13 @@ cp .env.example .env.local   # add your ANTHROPIC_API_KEY
 npm run dev
 ```
 
-Open http://localhost:3000. Without `ANTHROPIC_API_KEY` the chat and handoff run in **demo mode** with canned replies, so every page still works.
+Open http://localhost:3000. **No paid services are needed.** Without `ANTHROPIC_API_KEY`, FIXA AI runs on its free built-in engine (see below), and everything else uses dummy data.
 
 ## Environment variables
 
 | Name | Required | What it does |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | For real AI | Claude API key from https://console.anthropic.com/ |
+| `ANTHROPIC_API_KEY` | No (optional upgrade) | Claude API key (paid, pay-as-you-go). Without it the free engine is used |
 | `FIXA_MODEL` | No | Claude model ID. Default `claude-opus-5-5` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | Digits only, e.g. `2348012345678` |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Phase 2 | Auth and database |
@@ -44,10 +45,14 @@ Open http://localhost:3000. Without `ANTHROPIC_API_KEY` the chat and handoff run
 ## Deploy to Vercel
 
 1. Import the GitHub repo in Vercel (framework is detected automatically).
-2. Add `ANTHROPIC_API_KEY` (and optionally `NEXT_PUBLIC_WHATSAPP_NUMBER`) under Settings → Environment Variables.
+2. Optionally add `NEXT_PUBLIC_WHATSAPP_NUMBER` (and later `ANTHROPIC_API_KEY`) under Settings → Environment Variables. Vercel's free Hobby plan is enough.
 3. Deploy.
 
 ## How the AI works
+
+**Free mode (default, no key):** `src/lib/fixa-engine.ts` is a rule-based diagnosis engine. It detects the issue from the chat (battery, screen, water, charging, overheating, slow/storage, signal, camera, speaker/mic), reads the device profile (brand and price tier, age, battery health, usage type, tech comfort, charging habits, past repairs), and replies in stages: personalised insight and questions, then deeper steps, then a handoff to an engineer with a Naira price range. It spots danger signs (swollen battery, burning smell), uses simple step-by-step language for elders and beginners, and writes the engineer summary too.
+
+**Claude mode (optional upgrade):** set `ANTHROPIC_API_KEY` and the same chat switches to Claude automatically:
 
 - `src/lib/fixa-ai.ts` builds the system prompt from the device profile, and picks the tone (simple steps for elders and beginners, technical detail for experts, gaming/work/creator/student-specific priorities).
 - `src/app/api/chat/route.ts` streams replies from Claude and accepts photos (resized in the browser first).
@@ -65,7 +70,7 @@ Open http://localhost:3000. Without `ANTHROPIC_API_KEY` the chat and handoff run
 
 | Real now | Mocked / stubbed (phase 2) |
 |---|---|
-| Claude chat, photo diagnosis, handoff summaries | Payments: escrow is simulated, no money moves (plan: Paystack) |
+| FIXA AI chat + handoff summaries (free engine; Claude if a key is set) | Payments: escrow is simulated, no money moves (plan: Paystack) |
 | All UI flows end to end | Data is saved in the browser's localStorage (plan: Supabase, schema in `supabase/schema.sql`) |
 | Voice input / read-aloud (browser APIs) | No user accounts yet; engineer dashboard is a preview without login |
 | | Rider/engineer status updates are simulated with "Simulate next step" on `/track` |

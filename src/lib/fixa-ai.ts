@@ -123,19 +123,3 @@ export const HANDOFF_SCHEMA = {
     },
   },
 } as const;
-
-// Used when ANTHROPIC_API_KEY is not set so the UI still works in previews.
-export function demoReply(p: DeviceProfile | null, lastUser: string) {
-  const simple = p?.usageType === "elder" || p?.techComfort === "beginner";
-  const device = p ? `${p.brand} ${p.model}` : "your phone";
-  const text = lastUser.toLowerCase();
-  if (/batter|drain|dies|charg/.test(text)) {
-    return simple
-      ? `I'm sorry your ${device} is losing power quickly. Let's check one thing together.\n\n1. Open the Settings app (the grey one with a gear).\n2. Tap "Battery".\n3. Tell me the number you see next to "Battery Health" or "Maximum Capacity".\n\nTake your time. I'll wait for you.\n\n(Demo mode: add an ANTHROPIC_API_KEY to talk to the real FIXA AI.)`
-      : `Fast drain on your ${p ? device : "phone"}${p?.batteryHealth ? ` at ${p.batteryHealth}% health` : ""} usually comes from three things:\n\n1. Battery wear. Under 80% health, a battery swap is the real fix (₦25,000–₦110,000 in Lagos depending on genuine vs compatible).\n2. A background app. Check Settings → Battery for any app using a big share.\n3. Heat${p?.usageType === "gamer" ? " from long gaming sessions, especially while charging" : ""}.\n\nWhat does the battery screen show as the top app over the last 24 hours?\n\n(Demo mode: add an ANTHROPIC_API_KEY to talk to the real FIXA AI.)`;
-  }
-  if (/screen|crack|display|touch/.test(text)) {
-    return `Thanks. A photo would really help me here. Please upload one of the screen (turned on if possible).\n\nMeanwhile:\n1. Does touch work across the whole screen, or are there dead zones?\n2. Any lines, green tint or black spots?\n\nIf the glass is cracked but the display works, a screen replacement is the fix. For a ${device} that is roughly ₦15,000–₦420,000 depending on model and part grade.\n\n(Demo mode: add an ANTHROPIC_API_KEY to talk to the real FIXA AI.)`;
-  }
-  return `Hi${p ? `! I can see your ${device} profile` : ""}. Tell me what's happening: when did it start, and did anything happen just before (a drop, water, an update, a new charger)?\n\nYou can also upload a photo if something looks wrong.\n\n(Demo mode: add an ANTHROPIC_API_KEY to talk to the real FIXA AI.)`;
-}

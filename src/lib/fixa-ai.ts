@@ -5,10 +5,6 @@ import { USAGE_LABELS } from "./data";
 
 export const MODEL = process.env.FIXA_MODEL || "claude-opus-5-5";
 
-export function hasApiKey() {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
-}
-
 function toneGuide(p: DeviceProfile | null) {
   if (!p) return "Use clear, friendly language. Ask one question at a time.";
   const tones: string[] = [];

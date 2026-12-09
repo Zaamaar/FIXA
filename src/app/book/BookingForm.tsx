@@ -221,7 +221,7 @@ export default function BookingForm() {
           <button type="submit" className={`${btnPrimary} mt-5 w-full`} disabled={!engineer || !allChecked}>
             Pay {formatNGN(held)} into escrow &amp; book
           </button>
-          <p className="mt-2 text-center text-xs text-slate-400">Demo: no real payment is taken.</p>
+          <p className="mt-2 text-center text-xs text-slate-400">Secure online payment is launching soon. No money is charged yet.</p>
         </div>
       </aside>
     </form>
